@@ -249,16 +249,22 @@ XAI_API_KEY=
 
 You can run `auto main` to start full part of AutoAgent, including `user mode`, `agent editor` and `workflow editor`. Btw, you can also run `auto deep-research` to start more lightweight `user mode`, just like the [Auto-Deep-Research](https://github.com/HKUDS/Auto-Deep-Research) project. Some configuration of this command is shown below. 
 
-- `--container_name`: Name of the Docker container (default: 'deepresearch')
-- `--port`: Port for the container (default: 12346)
-- `COMPLETION_MODEL`: Specify the LLM model to use, you should follow the name of [Litellm](https://github.com/BerriAI/litellm) to set the model name. (Default: `claude-3-5-sonnet-20241022`)
-- `DEBUG`: Enable debug mode for detailed logs (default: False)
-- `API_BASE_URL`: The base URL for the LLM provider (default: None)
-- `FN_CALL`: Enable function calling (default: None). Most of time, you could ignore this option because we have already set the default value based on the model name.
-- `git_clone`: Clone the AutoAgent repository to the local environment (only support with the `auto main` command, default: True)
-- `test_pull_name`: The name of the test pull. (only support with the `auto main` command, default: 'autoagent_mirror')
+| Docker and environment options | `auto main` default | `auto deep-research` default |
+| --- | --- | --- |
+| `--container_name` | `auto_agent` | `deepresearch` |
+| `--port` | `12347` | `12346` |
+| `--local_env` (use a local environment) | `False` | `False` |
+| `--git_clone` (clone the repository mirror) | `True` | — |
+| `--test_pull_name` (branch of the repository mirror) | `autoagent_mirror` | — |
 
-#### More details about `git_clone` and `test_pull_name`] 
+Both commands also read these environment variables:
+
+- `COMPLETION_MODEL`: Model name in [LiteLLM](https://github.com/BerriAI/litellm) format (default: `claude-3-5-sonnet-20241022`).
+- `DEBUG`: Enable detailed logs (default: `False`).
+- `API_BASE_URL`: Override the provider's base URL (default: unset).
+- `FN_CALL`: Override whether to use function calling (default: unset, so AutoAgent chooses based on the model).
+
+#### Repository mirror options
 
 In the `agent editor` and `workflow editor` mode, we should clone a mirror of the AutoAgent repository to the local agent-interactive environment and let our **AutoAgent** automatically update the AutoAgent itself, such as creating new tools, agents and workflows. So if you want to use the `agent editor` and `workflow editor` mode, you should set the `git_clone` to True and set the `test_pull_name` to 'autoagent_mirror' or other branches.
 
